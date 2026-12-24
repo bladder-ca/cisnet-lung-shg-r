@@ -153,8 +153,9 @@ class Smoking_Simulator {
       // Individuals smoking frequency quintile (light to heavy)
       enum SmokingIntensity {SMKR_Light = 0, SMKR_LgtMed, SMKR_Medium, SMKR_MedHvy, SMKR_Heavy, SMKR_NumGroups, SMKR_Uninitialized};
 
-      // Columns in the mortality parameter file (all-cause or other-cause, etc.)
-      enum MortalityColumns {COL_Never = 0, COL_Current_Q1, COL_Current_Q2, COL_Current_Q3, COL_Current_Q4, COL_Current_Q5, COL_NumColumns};
+      // Columns in the mortality parameter file (all-cause or other-cause, etc.): never smokers, then one column
+      // for each smoking category of the CPD file. The number of categories is gwNumSmokingGrps.
+      enum MortalityColumns {COL_Never = 0};
 
       // These 2 enums are used to write the input tag for the web version output
       enum Sex {SEX_Male = 0, SEX_Female, NUM_SEXES};
@@ -205,6 +206,7 @@ class Smoking_Simulator {
       short gwPersonsInitAge;      // Age of Smoking Initiation
       short gwPersonsCessAge;      // Age of Smoking Cessation
       short gwPersonsAgeAtDeath;   // Simulated age at death from loaded mortality inputs (all-cause or other-cause, etc.)
+      short gwPersonsCatByYear[100]; // Category (0, 1, ...) by years since initiation, for the mortality lookup
       SmokingIntensity gwPersonsSmkIntensity; // The smoking intesity group for the person (smokers only)
       double *gdPersonsCPDbyAge;   // Cigarettes smoked per day by age (points to gdPersonsCPDbyAgeStorage)
       double gdPersonsCPDbyAgeStorage[100];  // Pre-allocated storage for CPD (max 100 years)

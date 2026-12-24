@@ -601,6 +601,7 @@ void Smoking_Simulator::CalcCigarettesPerDaySwitch() {
       else if (rowIdx > lastCpdRow)
          rowIdx = lastCpdRow;
       const short grp = static_cast<short>(gCpdGroupOverLife[rowIdx]);
+      gwPersonsCatByYear[m] = (grp >= 0 && grp < 6) ? grp : 0;
       gdPersonsCPDbyAge[m] = (grp >= 0 && grp < 6) ? cpd_lookup[grp] : 3.0;
       dSumOfCpd += gdPersonsCPDbyAge[m];
    }
@@ -855,6 +856,7 @@ void Smoking_Simulator::CalcCigarettesPerDaySwitchUncached() {
          }
          short group = static_cast<short>(cpdGroupOverLife[rowIdx]);
          // Bounds check and lookup (much faster than cascading if-else)
+         gwPersonsCatByYear[m] = (group >= 0 && group < 6) ? group : 0;
          gdPersonsCPDbyAge[m] = (group >= 0 && group < 6) ? cpd_lookup[group] : 3.0;
          dSumOfCpd += gdPersonsCPDbyAge[m];
       }
@@ -941,10 +943,14 @@ short Smoking_Simulator::GetAgeOfDeathFromMortality(short wStartAge, short wEndA
                dCurrMortTabProb = gdMortalityProbs[lMortalityLocation + COL_Never]; break;
 
             case SMKST_Current:
+               // Category at the current age. Categories are drawn up to age 99, so later ages use the last one.
+               gwPersonsSmkIntensity = (SmokingIntensity) gwPersonsCatByYear[std::min<int>(wCurrentAge, 99) - gwPersonsInitAge];
                // Person is a current smoker, get their other COD prob based on their smoking status
                dCurrMortTabProb = gdMortalityProbs[lMortalityLocation + ((int)gwPersonsSmkIntensity + 1)]; break;
 
             case SMKST_Former:
+               // Category at cessation
+               gwPersonsSmkIntensity = (SmokingIntensity) gwPersonsCatByYear[gwPersonsCessAge - gwPersonsInitAge];
                // Use Excess Risk for Former Smokers formula (Davis Burns et al.)
                // New in Version 3.0, program now uses the average cigarettes smoked per day for a person.
                // Optimized: cache invariant calculations to reduce redundant exp/pow calls
@@ -2060,7 +2066,7 @@ std::lock_guard<std::mutex> lock(dataMutex);
       if (bIsCsv) {
          // CSV layout: single header row "RACE,SEX,YOB,AGE,NS,CS_CAT1,...".
          // Min/max year and min/max age are inferred from body rows; number of
-         // smoking-status columns is fixed (COL_NumColumns).
+         // smoking-status columns is 1 + the number of categories of the CPD file.
          if (fgets(sInputLine, sizeof(sInputLine), pMortalityFile) == NULL) {
             snprintf(sErrorMessage, sizeof(sErrorMessage), "Error reading CSV header of file %s", sMortalityFileName);
             throw SimException("Error", sErrorMessage);
@@ -2172,7 +2178,8 @@ std::lock_guard<std::mutex> lock(dataMutex);
       }
 
       // Load private members from mortality data
-      glMortTabAgeOffset  = long(COL_NumColumns);
+      // One column for never smokers and one for each category of the CPD file (loaded before this file)
+      glMortTabAgeOffset  = 1 + long(gwNumSmokingGrps);
       glMortTabYOBOffset  = long(((gwMaxMortalityAge - gwMinMortalityAge) + 1) * glMortTabAgeOffset);
       glMortTabSexOffset  = long(((gwMaxMortalityYear - gwMinMortalityYear) + 1) * glMortTabYOBOffset);
       glMortTabRaceOffset = long(gwNumSexValues) * glMortTabSexOffset;
@@ -2222,8 +2229,13 @@ std::lock_guard<std::mutex> lock(dataMutex);
 
          // Probabilities are read in by smoking status type
          // Value assignment within the array is based on the offset formula
-         for (i = 0; i < COL_NumColumns; i++) {
+         for (i = 0; i < glMortTabAgeOffset; i++) {
             pTokenPtr = strtok(NULL, ",");
+            if (pTokenPtr == NULL) {
+               snprintf(sErrorMessage, sizeof(sErrorMessage), "File %s has %d categories of current smokers at line number %ld, and the CPD file has %d.\n",
+                  sMortalityFileName, i - 1, lNumLinesRead, gwNumSmokingGrps);
+               throw SimException("Error", sErrorMessage);
+            }
             dCurrProbability  = atof(pTokenPtr);
             if ((dCurrProbability < 0) || (dCurrProbability > 1)) {
                snprintf(sErrorMessage, sizeof(sErrorMessage), "Invalid Probability: %f read for Birth Cohort: %d - %d\nRead from file %s at line number %ld.\n", \
@@ -2236,6 +2248,11 @@ std::lock_guard<std::mutex> lock(dataMutex);
                                  (long(wAgeValue - gwMinMortalityAge) * glMortTabAgeOffset)   +
                                   long(i);
             gdMortalityProbs[lCurrArrayLocation] = dCurrProbability;
+         }
+         if (strtok(NULL, ",") != NULL) {
+            snprintf(sErrorMessage, sizeof(sErrorMessage), "File %s has more categories of current smokers at line number %ld than the CPD file (%d).\n",
+               sMortalityFileName, lNumLinesRead, gwNumSmokingGrps);
+            throw SimException("Error", sErrorMessage);
          }
       }
 

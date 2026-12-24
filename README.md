@@ -333,7 +333,7 @@ seeds:
 You don't normally set `config_version` yourself; leave it as written. When a config is loaded:
 
 - **`1.1`, or no `config_version`:** treated as the current format.
-- **`1.0`** (written by SmokingHistoryGenerator 7.0.0 and earlier): an `RngStream` config without a `legacy_rng_streams` entry loads with `legacy_rng_streams = TRUE`, so it reproduces its original results.
+- **`1.0`** (written by SmokingHistoryGenerator 7.0.0 and earlier): an `RngStream` config without a `legacy_rng_streams` entry loads with `legacy_rng_streams = TRUE`, so it uses its original random number streams. Ages at death of these runs differ from the original results since engine 6.8.0, which corrected the mortality of smokers (see `NEWS.md`).
 - **Any other version:** loads with a warning that it may not be fully supported.
 
 To rerun an old `1.0` config with the new per-person streams instead, add `legacy_rng_streams: no` to it.

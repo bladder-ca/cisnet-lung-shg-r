@@ -2,6 +2,12 @@
 
 ## 7.2.0 (unreleased)
 
+### Mortality of smokers depends on their smoking category (changes results)
+
+- Fixed: current and former smokers of every category died at the probabilities of category 1, read one year of age ahead. The category drawn for each age was not passed to the mortality lookup, which read the reset value of another variable. The lookup now uses the category at the current age for current smokers, and the category at cessation for former smokers.
+- Fixed: the last category of the mortality file (`CS_CAT6`) was not loaded. The number of categories now comes from the CPD file, and a mortality file with a different number of categories is an error.
+- **Ages at death of ever smokers differ from earlier releases for the same seed.** Ages at initiation and cessation and cigarettes per day are unchanged. Never smokers are unchanged with per-person streams (`RngStream` by default, and `Xoshiro256`). With shared streams (`legacy_rng_streams = TRUE`, and `MersenneTwister`) their individual ages at death also change, because the number of draws before them changes, but the distribution does not. As a consequence, `legacy_rng_streams = TRUE` no longer reproduces the ages at death of 7.0.0 and earlier. Engine build id is now `6.8.0`.
+
 ### Xoshiro256 random number strategy (opt-in)
 
 - New `rng_strategy = "Xoshiro256"` uses xoshiro256++ with per-person streams, so like the default `RngStream` it gives common random numbers: results do not depend on `number_of_segments` or `num_threads`, and a scenario change leaves unaffected people's draws unchanged.
