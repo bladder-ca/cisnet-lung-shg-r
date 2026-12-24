@@ -19,8 +19,8 @@ summary_stats:
       min: 16
     death_age:
       max: 99
-      mean: 51.6907
-      median: 63.0
+      mean: 50.7816
+      median: 62.0
       min: 0
     individuals: 1000
     init_age:
@@ -28,7 +28,7 @@ summary_stats:
       mean: 19.1438
       median: 18.0
       min: 8
-    prevalence: 0.463
+    prevalence: 0.458
     sample:
       first_10:
       - cess_age: 74
@@ -138,7 +138,7 @@ summary_stats:
         switched: 1
         yob: 1890
       - cess_age: 98
-        death_age: 76
+        death_age: 65
         init_age: 14
         race: 0
         sex: 0
@@ -156,31 +156,31 @@ summary_stats:
         switched: 2
         yob: 1890
       - cess_age: -999
+        death_age: 92
+        init_age: -999
+        race: 0
+        sex: 0
+        yob: 1890
+      - cess_age: -999
+        death_age: 88
+        init_age: -999
+        race: 0
+        sex: 0
+        yob: 1890
+      - cess_age: -999
+        death_age: 5
+        init_age: -999
+        race: 0
+        sex: 0
+        yob: 1890
+      - cess_age: -999
         death_age: 0
-        init_age: -999
-        race: 0
-        sex: 0
-        yob: 1890
-      - cess_age: -999
-        death_age: 87
-        init_age: -999
-        race: 0
-        sex: 0
-        yob: 1890
-      - cess_age: -999
-        death_age: 55
-        init_age: -999
-        race: 0
-        sex: 0
-        yob: 1890
-      - cess_age: -999
-        death_age: 89
         init_age: -999
         race: 0
         sex: 0
         yob: 1890
       - cess_age: 40
-        death_age: 0
+        death_age: 78
         init_age: 14
         race: 0
         sex: 0
@@ -191,7 +191,7 @@ summary_stats:
         switched: 0
         yob: 1890
       - cess_age: 80
-        death_age: 76
+        death_age: 20
         init_age: 19
         race: 0
         sex: 0
@@ -207,7 +207,7 @@ summary_stats:
         switched: 1
         yob: 1890
       - cess_age: 67
-        death_age: 79
+        death_age: 0
         init_age: 18
         race: 0
         sex: 0
@@ -221,7 +221,7 @@ summary_stats:
         switched: 0
         yob: 1890
       - cess_age: 34
-        death_age: 78
+        death_age: 80
         init_age: 17
         race: 0
         sex: 0
@@ -248,7 +248,7 @@ summary_stats:
       min: 17
     death_age:
       max: 99
-      mean: 82.8709
+      mean: 82.7865
       median: 88.0
       min: 0
     individuals: 1000
@@ -257,7 +257,7 @@ summary_stats:
       mean: 18.2481
       median: 18.0
       min: 9
-    prevalence: 0.13
+    prevalence: 0.131
     sample:
       first_10:
       - cess_age: 31
@@ -326,6 +326,12 @@ summary_stats:
         yob: 2000
       last_10:
       - cess_age: -999
+        death_age: 92
+        init_age: -999
+        race: 0
+        sex: 0
+        yob: 2000
+      - cess_age: -999
         death_age: 75
         init_age: -999
         race: 0
@@ -355,20 +361,20 @@ summary_stats:
         race: 0
         sex: 0
         yob: 2000
-      - cess_age: -999
-        death_age: 64
-        init_age: -999
-        race: 0
-        sex: 0
-        yob: 2000
       - cess_age: 33
-        death_age: -999
+        death_age: 64
         init_age: 21
         race: 0
         sex: 0
         smoking_history_string: 21@3.00, 22@10.00, 23@10.00, 24@10.00, 25@10.00, 26@10.00,
           27@10.00, 28@10.00, 29@10.00, 30@10.00, 31@10.00, 32@10.00, 33@10.00
         switched: 1
+        yob: 2000
+      - cess_age: -999
+        death_age: -999
+        init_age: -999
+        race: 0
+        sex: 0
         yob: 2000
       - cess_age: -999
         death_age: 96
@@ -378,12 +384,6 @@ summary_stats:
         yob: 2000
       - cess_age: -999
         death_age: 29
-        init_age: -999
-        race: 0
-        sex: 0
-        yob: 2000
-      - cess_age: -999
-        death_age: 89
         init_age: -999
         race: 0
         sex: 0
@@ -406,7 +406,7 @@ summary_stats:
       min: 17
     death_age:
       max: 99
-      mean: 87.1643
+      mean: 87.1782
       median: 90.0
       min: 18
     individuals: 1000

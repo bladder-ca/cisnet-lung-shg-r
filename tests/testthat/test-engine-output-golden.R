@@ -16,6 +16,7 @@ test_that("legacy RngStream output is unchanged from stored golden results", {
   # Generated with the bundled 2018 inputs, default seed, one segment and one thread,
   # using the pre-7.1 shared streams. Performance work on the engine must leave these
   # results bit-identical, and legacy_rng_streams = TRUE must keep reproducing them.
+  # Ages at death were regenerated for engine 6.8.0 (mortality by smoking category).
   golden <- readRDS(test_path("fixtures", "engine-output-golden.rds"))
 
   expect_identical(.golden_run(1950, TRUE), golden$cohort_1950)

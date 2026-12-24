@@ -32,7 +32,7 @@ test_that("RngStream: non-divisible repeat with 8 segments (206 %% 8 != 0) match
   expect_equal(nrow(d), 206L)
   expect_equal(
     rs_fp(d),
-    c(4835L, 2024L, 6333L),
+    c(5603L, 2024L, 6333L),
     label = "sum(age_at_death), sum(init>=0), sum(cess>=0) — update if engine tables change intentionally"
   )
 })
@@ -50,7 +50,7 @@ test_that("RngStream: non-divisible repeat with 7 segments (503 %% 7 != 0) match
   expect_equal(nrow(d), 503L)
   expect_equal(
     rs_fp(d),
-    c(13564L, 5452L, 16266L),
+    c(16486L, 5452L, 16266L),
     label = "sum(age_at_death), sum(init>=0), sum(cess>=0) — update if engine tables change intentionally"
   )
 })
